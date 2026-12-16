@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: dark;
+  --night: #10191b;
+  --pine: #1d302d;
+  --mist: #d7dfd8;
+  --stone: #a5b1a9;
+  --brass: #d4ae69;
+  --ember: #b96943;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  color: var(--mist);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(91 126 116 / 28%), transparent 55%),
+    linear-gradient(155deg, #172624 0%, var(--night) 68%);
+  font-family: 'DM Sans', sans-serif;
+}
+
+main {
+  position: relative;
+  width: min(100%, 54rem);
+  padding: clamp(2.5rem, 8vw, 6rem) clamp(1.5rem, 8vw, 6rem);
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(135deg, rgb(41 58 51 / 92%), rgb(20 30 30 / 96%));
+  border: 1px solid rgb(212 174 105 / 48%);
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 35%), inset 0 0 3rem rgb(212 174 105 / 5%);
+}
+
+main::before,
+main::after {
+  position: absolute;
+  width: 7rem;
+  height: 7rem;
+  content: '';
+  border-color: var(--brass);
+  border-style: solid;
+  opacity: .7;
+}
+
+main::before { top: 1rem; left: 1rem; border-width: 1px 0 0 1px; }
+main::after { right: 1rem; bottom: 1rem; border-width: 0 1px 1px 0; }
+
+.rune {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--brass);
+  font-size: 2rem;
+  letter-spacing: .55em;
+}
+
+h1 {
+  margin: 0;
+  color: #f0dfbd;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.8rem, 9vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.08;
+  text-shadow: 0 0 2rem rgb(212 174 105 / 16%);
+}
+
+p {
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+  color: var(--stone);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.8;
+}
+
+.rule {
+  width: min(12rem, 55%);
+  height: 1px;
+  margin: 2rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--ember), var(--brass), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: rise-in 700ms ease-out both; }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
